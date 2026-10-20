@@ -203,4 +203,5 @@ db/                          数据库初始化脚本
 
 ## 致谢
 
-此项目由 sjh、sxy、ls 倾尽十天心血制作，谨在此纪念我们能在 20 岁的年纪仍在努力。革命尚未成功，同志仍需努力。这一杯，敬自由。 🍻
+此项目由 [sjh](https://github.com/blossom-rt)、[sxy](https://github.com/Shixianyi831)、[ls](https://github.com/hahedaftyudu-ly) 倾尽十天心血制作，谨在此纪念我们能在 20 岁的年纪仍在努力。  
+革命尚未成功，同志仍需努力。这一杯，敬自由! 🍻
