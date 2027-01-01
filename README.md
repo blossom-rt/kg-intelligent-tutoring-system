@@ -157,7 +157,7 @@ npm run dev
 ```bash
 cp .env.example .env
 # 必填：MYSQL_ROOT_PASSWORD（随机密码）与 JWT_SECRET（生成命令同上）
-# 可选：DEEPSEEK_API_KEY（留空走本地兜底模板）、SPRING_MAIL_USERNAME / SPRING_MAIL_PASSWORD（留空跳过发信）
+# 可选：DEEPSEEK_API_KEY（留空走本地兜底模板）、SPRING_MAIL_USERNAME / SPRING_MAIL_PASSWORD（留空不影响启动，发验证码时返回未配置提示）
 ```
 
 2. 启动服务：

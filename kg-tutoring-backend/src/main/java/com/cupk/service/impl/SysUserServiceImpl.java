@@ -149,7 +149,10 @@ public class SysUserServiceImpl implements SysUserService {
         // 生成 6 位验证码
         String code = String.format("%06d", (int) (Math.random() * 1000000));
 
-        // 存入数据库
+        // 先发送邮件，失败时直接抛异常，避免落库并误触发 60 秒限流
+        emailService.sendCode(email, code, type);
+
+        // 发送成功后再存入数据库
         SysEmailCode record = new SysEmailCode();
         record.setEmail(email);
         record.setCode(code);
@@ -157,8 +160,6 @@ public class SysUserServiceImpl implements SysUserService {
         record.setExpireTime(LocalDateTime.now().plusMinutes(5));
         record.setIsUsed(0);
         sysEmailCodeMapper.insert(record);
-
-        emailService.sendCode(email, code, type);
     }
 
     @Override
