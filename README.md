@@ -121,11 +121,25 @@ mysql -u root -p < db/init_full.sql
 
 2. 配置并启动后端（Java 21 + Spring Boot，默认端口 `8080`）：
 
+公共非密钥配置位于仓库追踪的 `kg-tutoring-backend/src/main/resources/application.properties`，启动时会自动导入同目录被忽略的 `application-local.properties`（旧环境请先将原有的本地 `application.properties` 重命名为 `application-local.properties` 再执行 `git pull`）：
+
 ```bash
 cd kg-tutoring-backend
-cp src/main/resources/application-template.properties src/main/resources/application.properties
-# 在 application.properties 中填写 spring.datasource.password 与 deepseek.api.key（AI 功能需要）
+cp src/main/resources/application-template.properties src/main/resources/application-local.properties
+# 在 application-local.properties 中填写 spring.datasource.password、jwt.secret（必填）以及可选的 deepseek.api.key 与邮箱授权码
 ./mvnw spring-boot:run
+```
+
+生成 `jwt.secret`（解码后至少 32 字节的 Base64 字符串）：
+
+```bash
+# Linux / macOS
+openssl rand -base64 48
+```
+
+```powershell
+# Windows PowerShell
+[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
 ```
 
 3. 启动前端（Node.js 22+，默认访问 `http://localhost:5173`）：
@@ -138,11 +152,37 @@ npm run dev
 
 ### 方式二：Docker Compose 一键部署
 
+1. 复制环境变量模板并填写密钥（`.env` 已被 `.gitignore` 排除，切勿提交）：
+
+```bash
+cp .env.example .env
+# 必填：MYSQL_ROOT_PASSWORD（随机密码）与 JWT_SECRET（生成命令同上）
+# 可选：DEEPSEEK_API_KEY（留空走本地兜底模板）、SPRING_MAIL_USERNAME / SPRING_MAIL_PASSWORD（留空跳过发信）
+```
+
+2. 启动服务：
+
 ```bash
 docker compose up -d --build
 ```
 
 启动后访问 `http://localhost`（MySQL 映射至宿主机 `3307`，后端 `8080`，前端 Nginx `80`）。
+
+3. 已有 `mysql_data` 老数据卷更换密码（二选一）：
+
+- **清空重建（仅限本地开发，按 `db/` 脚本重新初始化数据）**：
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
+
+- **保留已有数据（先在容器内改密，再同步 `.env` 与本地 `application-local.properties`）**：
+
+```bash
+docker compose exec mysql mysql -uroot -p<旧密码> -e "ALTER USER 'root'@'%' IDENTIFIED BY '<新密码>'; ALTER USER 'root'@'localhost' IDENTIFIED BY '<新密码>'; FLUSH PRIVILEGES;"
+docker compose up -d --build
+```
 
 ## 项目结构
 

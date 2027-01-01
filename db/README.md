@@ -221,7 +221,7 @@ FROM (
 ## 注意事项
 
 - MySQL 用户名若不是 `root`，请替换命令中的 `root`。
-- 后端连接配置在 `kg-tutoring-backend/src/main/resources/application.properties`。
+- 后端公共连接配置在 `kg-tutoring-backend/src/main/resources/application.properties`，本地密码等私有配置在 `application-local.properties`（Docker Compose 使用根目录 `.env`）。
 - `seed_all.sql` 是初始化链中的演示数据导入步骤，应在章节迁移前执行；已迁移到 `chapter_id` 后不要单独重跑它。
 - `top_up_practice_questions_to_7.sql` 按当前题量补齐到 7 道，重复执行不会继续增加。
 - 完全重置：先 `DROP DATABASE kg_tutoring_db`，再重跑 `init_full.sql`。

@@ -18,7 +18,7 @@ public class EmailService {
     private final JavaMailSender mailSender;
 
     /** 发件人邮箱 */
-    @Value("${spring.mail.username}")
+    @Value("${spring.mail.username:}")
     private String from;
 
     /**
@@ -29,6 +29,10 @@ public class EmailService {
      * @param content 邮件正文
      */
     public void send(String to, String subject, String content) {
+        if (from == null || from.isBlank()) {
+            log.warn("发件人邮箱 spring.mail.username 未配置，跳过发送邮件 -> {}", to);
+            return;
+        }
         try {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setFrom(from);

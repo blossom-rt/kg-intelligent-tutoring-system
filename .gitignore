@@ -12,9 +12,12 @@
 Thumbs.db
 
 # 环境/密钥文件（不应入库）
+.env
+.env.*
 *.env
 *.env.local
-application.properties
+!.env.example
+application-local.properties
 
 # 前端本地工具/文档（不入库）
 kg-tutoring-frontend/.claude/
