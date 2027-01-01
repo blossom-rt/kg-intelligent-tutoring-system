@@ -13,6 +13,7 @@ import com.cupk.pojo.SysUser;
 import com.cupk.service.SysUserService;
 import com.cupk.utils.JwtUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
@@ -23,6 +24,7 @@ import java.util.List;
 /**
  * 用户服务实现
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class SysUserServiceImpl implements SysUserService {
@@ -146,10 +148,15 @@ public class SysUserServiceImpl implements SysUserService {
             throw new BusinessException("60 秒内已发送过验证码，请稍后再试");
         }
 
+        // 前置校验邮件配置，避免未配置时写入数据库
+        if (!emailService.isConfigured()) {
+            throw new BusinessException("邮件服务未配置，暂无法发送验证码");
+        }
+
         // 生成 6 位验证码
         String code = String.format("%06d", (int) (Math.random() * 1000000));
 
-        // 存入数据库
+        // 先落库再发信，确保用户收到的验证码一定可校验；发信失败时补偿删除记录
         SysEmailCode record = new SysEmailCode();
         record.setEmail(email);
         record.setCode(code);
@@ -158,7 +165,18 @@ public class SysUserServiceImpl implements SysUserService {
         record.setIsUsed(0);
         sysEmailCodeMapper.insert(record);
 
-        emailService.sendCode(email, code, type);
+        try {
+            emailService.sendCode(email, code, type);
+        } catch (RuntimeException e) {
+            if (record.getId() != null) {
+                try {
+                    sysEmailCodeMapper.deleteById(record.getId());
+                } catch (Exception cleanupEx) {
+                    log.warn("验证码发送失败后补偿删除记录失败，id={}", record.getId(), cleanupEx);
+                }
+            }
+            throw e;
+        }
     }
 
     @Override

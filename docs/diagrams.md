@@ -10,7 +10,7 @@
 
 **标准 UML 三要素**：系统边界（矩形） + 参与者/Actor（火柴人） + 用例（椭圆）
 
-![用例图](diagrams/kg_usecase.png)
+![用例图](图表分类/01_用例图/整体用例图/kg_usecase.png)
 
 <details>
 <summary>📄 PlantUML 源文件 (01_usecase.puml)</summary>
@@ -76,7 +76,7 @@ Email --> UC_SendCode
 
 **标准 UML**：带生命线的 Actor/Participant、激活框、alt/else 组合片段
 
-![顺序图-登录](diagrams/kg_seq_login.png)
+![顺序图-登录](图表分类/02_时序图/顺序图_登陆/kg_seq_login.png)
 
 <details>
 <summary>📄 PlantUML 源文件 (02_seq_login.puml)</summary>
@@ -119,7 +119,7 @@ deactivate F
 
 **标准 UML**：分段 (`== ==`)、Note 注释、生命线
 
-![顺序图-注册](diagrams/kg_seq_register.png)
+![顺序图-注册](图表分类/02_时序图/顺序图_注册/kg_seq_register.png)
 
 <details>
 <summary>📄 PlantUML 源文件 (03_seq_register.puml)</summary>
@@ -180,7 +180,7 @@ deactivate F
 
 **标准 UML**：分段、loop 循环片段、内嵌 alt 片段、自调用
 
-![顺序图-学习](diagrams/kg_seq_study.png)
+![顺序图-学习](图表分类/02_时序图/顺序图_学生学习/kg_seq_study.png)
 
 <details>
 <summary>📄 PlantUML 源文件 (04_seq_study.puml)</summary>
@@ -248,7 +248,7 @@ deactivate F
 
 **标准 UML**：对象矩形（`:ClassName`） + 链路（link） + 编号消息序列（`1:`, `2:`, `2.1:` 等嵌套编号）
 
-![通信图](diagrams/05_communication.png)
+![通信图](图表分类/06_通信图/05_communication.png)
 
 > 此图使用 Graphviz DOT 绘制（PlantUML 不原生支持通信图）。
 > 渲染命令：`dot -Tpng 05_communication.dot -o 05_communication.png`
@@ -313,7 +313,7 @@ digraph KG_Communication {
 
 **标准 UML**：起始/终止节点、活动（圆角矩形）、菱形判断、while 循环
 
-![活动图-学生学习](diagrams/kg_activity_student.png)
+![活动图-学生学习](图表分类/03_活动图/学生/学生活动图.png)
 
 <details>
 <summary>📄 PlantUML 源文件 (06_activity_student.puml)</summary>
@@ -372,7 +372,7 @@ endif
 
 **标准 UML**：泳道分区、活动、判断
 
-![活动图-教师](diagrams/kg_activity_teacher.png)
+![活动图-教师](图表分类/03_活动图/老师/教师活动图.png)
 
 <details>
 <summary>📄 PlantUML 源文件 (07_activity_teacher.puml)</summary>
@@ -411,7 +411,7 @@ stop
 
 **标准 UML**：泳道分区、多级判断、超时处理
 
-![活动图-注册](diagrams/kg_activity_register.png)
+![活动图-注册](图表分类/03_活动图/注册/注册活动图.png)
 
 <details>
 <summary>📄 PlantUML 源文件 (08_activity_register.puml)</summary>
