@@ -27,6 +27,13 @@ public class EmailService {
     }
 
     /**
+     * 是否已配置发件人邮箱
+     */
+    public boolean isConfigured() {
+        return from != null && !from.isBlank();
+    }
+
+    /**
      * 发送简单邮件
      *
      * @param to      收件人邮箱
@@ -34,7 +41,7 @@ public class EmailService {
      * @param content 邮件正文
      */
     public void send(String to, String subject, String content) {
-        if (from == null || from.isBlank()) {
+        if (!isConfigured()) {
             log.warn("发件人邮箱 spring.mail.username 未配置，无法发送邮件 -> {}", to);
             throw new BusinessException("邮件服务未配置，暂无法发送验证码");
         }

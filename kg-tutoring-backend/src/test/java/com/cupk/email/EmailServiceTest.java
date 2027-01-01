@@ -30,6 +30,7 @@ class EmailServiceTest {
     void rejectsWhenFromIsBlank() {
         for (String blankFrom : new String[]{null, "", "   "}) {
             EmailService service = new EmailService(mailSender, blankFrom);
+            assertThat(service.isConfigured()).isFalse();
             assertThatThrownBy(() -> service.sendCode("user@example.com", "123456", "register"))
                     .isInstanceOf(BusinessException.class)
                     .hasMessageContaining("未配置");
@@ -51,6 +52,7 @@ class EmailServiceTest {
     @Test
     void sendsVerificationCodeWhenConfigured() {
         EmailService service = new EmailService(mailSender, "noreply@example.com");
+        assertThat(service.isConfigured()).isTrue();
 
         service.sendCode("user@example.com", "123456", "reset");
 
